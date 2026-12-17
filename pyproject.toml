@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "daas-mcp"
+version = "0.1.0"
+description = "Documentation as a Service: MCP-сервер документации"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==2.3.0",
+    "structlog==26.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "coverage==7.18.0",
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.7",
+]
+
+[project.scripts]
+daas-mcp = "daas_mcp.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+daas_mcp = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--cov=src/daas_mcp --cov-report=term-missing --cov-fail-under=80"
+
+[tool.coverage.run]
+source = ["src/daas_mcp"]
+branch = false
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+files = ["src/daas_mcp", "tests"]
+explicit_package_bases = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true

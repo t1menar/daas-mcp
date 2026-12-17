@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "search_docs.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["query"],
+  "properties": {
+    "query": {"type": "string", "minLength": 1, "maxLength": 500},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "service_ids": {
+      "type": "array",
+      "items": {"type": "string", "format": "uuid"}
+    },
+    "kinds": {
+      "type": "array",
+      "items": {"type": "string", "enum": ["doc", "code"]}
+    },
+    "stack": {"type": "string"},
+    "log_selector_prefix": {"type": "string"},
+    "database_name": {"type": "string"},
+    "broker_name": {"type": "string"},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 50}
+  }
+}
