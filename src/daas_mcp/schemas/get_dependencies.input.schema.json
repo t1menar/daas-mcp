@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "get_dependencies.input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "service_id"
+  ],
+  "properties": {
+    "service_id": {
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}

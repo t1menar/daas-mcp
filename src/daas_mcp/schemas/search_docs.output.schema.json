@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "search_docs.output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "match_type",
+          "score",
+          "service_id",
+          "service_name",
+          "kind",
+          "title",
+          "snippet"
+        ],
+        "properties": {
+          "match_type": {
+            "type": "string",
+            "enum": ["exact", "hybrid"]
+          },
+          "score": {
+            "type": "number"
+          },
+          "service_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "service_name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["doc", "code"]
+          },
+          "title": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string"
+          },
+          "section_slug": {
+            "type": ["string", "null"]
+          },
+          "path": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    }
+  }
+}

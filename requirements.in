@@ -1,0 +1,4 @@
+# Runtime-зависимости daas-mcp.
+# Пакет mcp не ниже 1.9, зафиксирован engineering-standards и ADR-0002.
+mcp==2.3.0
+structlog==26.1.0
